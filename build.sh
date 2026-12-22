@@ -251,15 +251,15 @@ elif [ "${KEY_MAPPINGS}" ]; then
         -e OplusAiConfigOverlayCommon.apk= \
         -e OplusCameraBigBallConfigOverlay.apk= \
         "$OUT"/obj/PACKAGING/target_files_intermediates/${PRODUCT_PREFIX}_$DEVICE-target_files.zip \
-        aospa-$AOSPA_VERSION-signed-target_files.zip
+        "$OUT"/$AOSPA_VERSION-signed-target_files.zip
 
     checkExit
 
     echo -e "${CLR_BLD_BLU}Generating signed install package${CLR_RST}"
     ota_from_target_files -k $KEY_MAPPINGS/releasekey \
         --block ${INCREMENTAL} \
-        aospa-$AOSPA_VERSION-signed-target_files.zip \
-        aospa-$AOSPA_VERSION.zip
+        "$OUT"/$AOSPA_VERSION-signed-target_files.zip \
+        "$OUT"/$AOSPA_VERSION.zip
 
     checkExit
 
@@ -271,16 +271,16 @@ elif [ "${KEY_MAPPINGS}" ]; then
         fi
         ota_from_target_files -k $KEY_MAPPINGS/releasekey \
             --block --incremental_from $DELTA_TARGET_FILES \
-            aospa-$AOSPA_VERSION-signed-target_files.zip \
-            aospa-$AOSPA_VERSION-delta.zip
+            "$OUT"/$AOSPA_VERSION-signed-target_files.zip \
+            "$OUT"/$AOSPA_VERSION-delta.zip
         checkExit
     fi
 
     if [ "$FLAG_IMG_ZIP" = 'y' ]; then
         echo -e "${CLR_BLD_BLU}Generating signed fastboot package${CLR_RST}"
         img_from_target_files \
-            aospa-$AOSPA_VERSION-signed-target_files.zip \
-            aospa-$AOSPA_VERSION-image.zip
+            "$OUT"/$AOSPA_VERSION-signed-target_files.zip \
+            "$OUT"/$AOSPA_VERSION-image.zip
         checkExit
     fi
 # Build rom package
@@ -292,14 +292,14 @@ elif [ "$FLAG_IMG_ZIP" = 'y' ]; then
     echo -e "${CLR_BLD_BLU}Generating install package${CLR_RST}"
     ota_from_target_files \
         "$OUT"/obj/PACKAGING/target_files_intermediates/${PRODUCT_PREFIX}_$DEVICE-target_files.zip \
-        aospa-$AOSPA_VERSION.zip
+        "$OUT"/$AOSPA_VERSION.zip
 
     checkExit
 
     echo -e "${CLR_BLD_BLU}Generating fastboot package${CLR_RST}"
     img_from_target_files \
         "$OUT"/obj/PACKAGING/target_files_intermediates/${PRODUCT_PREFIX}_$DEVICE-target_files.zip \
-        aospa-$AOSPA_VERSION-image.zip
+        "$OUT"/$AOSPA_VERSION-image.zip
 
     checkExit
 
@@ -309,7 +309,7 @@ else
     checkExit
 
     cp -f $OUT/${PRODUCT_PREFIX}_$DEVICE-ota.zip $OUT/$AOSPA_VERSION.zip
-    echo "Package Complete: $OUT/aospa-$AOSPA_VERSION.zip"
+    echo "Package Complete: $OUT/$AOSPA_VERSION.zip"
 fi
 echo -e ""
 
