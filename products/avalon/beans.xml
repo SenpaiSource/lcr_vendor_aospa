@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!--
+     SPDX-FileCopyrightText: Lunaris CLO Revived
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest>
+  <!-- Device / Vendor -->
+  <project path="device/oneplus/avalon" name="SenpaiSource/android_device_oneplus_avalon" remote="github" revision="lunaris-clo-17" />
+  <project path="device/oneplus/sm8650-common" name="SenpaiSource/android_device_oneplus_sm8650-common" remote="github" revision="lunaris-clo-17" />
+  <project path="device/qcom/pineapple-kernel" name="SenpaiSource/android_device_qcom_pineapple-kernel" remote="github" revision="lunaris-clo-17" />
+
+  <remove-project name="android_device_qcom_sepolicy_vndr" />
+  <project path="device/qcom/sepolicy_vndr" name="SenpaiSource/android_device_qcom_sepolicy_vndr" remote="github" revision="lunaris-clo-17" />
+
+  <project path="vendor/oneplus/avalon" name="sathiyasenpai/proprietary_vendor_oneplus_avalon" remote="gitlab" revision="lunaris-clo-17" />
+  <project path="vendor/oneplus/sm8650-common" name="sathiyasenpai/proprietary_vendor_oneplus_sm8650-common" remote="gitlab" revision="lunaris-clo-17" />
+
+  <!-- Dolby Atmos, OnePlus IR, and OPlus Camera -->
+  <project name="avalon-stuffs/android_packages_apps_LunarisDolby" path="packages/apps/LunarisDolby-repo" remote="github" revision="16">
+    <linkfile src="LunarisDolby" dest="packages/apps/LunarisDolby" />
+  </project>
+  <project name="avalon-stuffs/proprietary_vendor_sony_dolby" path="vendor/sony/dolby" remote="github" revision="16" />
+  <project name="avalon-stuffs/proprietary_vendor_oneplus_ir" path="vendor/oneplus/ir" remote="github" revision="16" />
+  <project name="sathiyasenpai/proprietary_vendor_oplus_camera" path="vendor/oplus/camera" remote="gitlab" revision="lunaris-clo-17" />
+
+  <!-- Hardware / Kernel -->
+  <project path="hardware/oplus" name="SenpaiSource/android_hardware_oplus" remote="github" revision="lunaris-clo-17" />
+  <project path="kernel/oneplus/sm8650" name="SenpaiSource/android_kernel_oneplus_sm8650" remote="github" revision="lineage-24.0" />
+  <project path="kernel/oneplus/sm8650-devicetrees" name="SenpaiSource/android_kernel_oneplus_sm8650-devicetrees" remote="github" revision="lineage-24.0" />
+  <project path="kernel/oneplus/sm8650-modules" name="SenpaiSource/android_kernel_oneplus_sm8650-modules" remote="github" revision="lineage-24.0" />
+
+  <!-- Drop opensource vibrator (using ported vibrator) -->
+  <remove-project name="android_vendor_qcom-opensource_vibrator" />
+
+  <!-- Forked oplus-8650-clo calcite-8650 QCOM HALs -->
+  <project path="hardware/qcom/display" name="SenpaiSource/android_hardware_qcom_display" remote="github" revision="calcite-8650" />
+  <project path="hardware/qcom/gps" name="SenpaiSource/android_hardware_qcom_gps" remote="github" revision="calcite-8650" />
+  <project path="vendor/qcom/opensource/audio-hal/primary-hal" name="SenpaiSource/android_hardware_qcom_audio" remote="github" revision="calcite-8650" />
+  <project path="hardware/qcom/media" name="SenpaiSource/android_hardware_qcom_media" remote="github" revision="calcite-8650" />
+  <project path="vendor/qcom/opensource/agm" name="SenpaiSource/android_vendor_qcom_opensource_agm" remote="github" revision="calcite-8650" />
+  <project path="vendor/qcom/opensource/pal" name="SenpaiSource/android_vendor_qcom_opensource_arpal-lx" remote="github" revision="calcite-8650" />
+  <project path="vendor/qcom/opensource/audio-hal/st-hal-ar" name="SenpaiSource/android_vendor_qcom_opensource_audio-hal_st-hal-ar" remote="github" revision="calcite-8650" />
+  <project path="vendor/qcom/opensource/audioreach-graphservices" name="SenpaiSource/android_vendor_qcom_opensource_audioreach-graphservices" remote="github" revision="calcite-8650" />
+</manifest>
