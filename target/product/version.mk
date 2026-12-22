@@ -43,8 +43,16 @@ else
   AOSPA_BUILD_VARIANT := unofficial
 endif
 
-# Build Date
-BUILD_DATE := $(shell date -u +%Y%m%d)
+# Build Date (UTC with hour)
+BUILD_DATE := $(shell date -u +%Y%m%d%H)
+
+# Default to Vanilla unless WITH_GMS is explicitly set to true
+WITH_GMS ?= false
+ifeq ($(WITH_GMS),true)
+LUNARIS_BUILD_VARIANT := GMS
+else
+LUNARIS_BUILD_VARIANT := VANILLA
+endif
 
 # Ensure device codename is populated for zip naming and device props
 ifeq ($(AOSPA_BUILD),)
@@ -63,8 +71,8 @@ else
     AOSPA_DISPLAY_VERSION += $(AOSPA_MINOR_VERSION)
 endif
 
-# Add BUILD_DATE for zip naming
-AOSPA_VERSION += $(AOSPA_BUILD)-$(BUILD_DATE)
+# Add device, variant, and BUILD_DATE for zip naming
+AOSPA_VERSION += $(AOSPA_BUILD)-$(LUNARIS_BUILD_VARIANT)-$(BUILD_DATE)
 
 # Remove unwanted characters for zip naming
 AOSPA_VERSION := $(shell echo -n $(AOSPA_VERSION) | tr -d '[:space:]')
@@ -73,13 +81,7 @@ AOSPA_VERSION := $(shell echo -n $(AOSPA_VERSION) | tr -d '[:space:]')
 LUNARIS_VERSION := 1.1
 LUNARIS_BUILD_TYPE ?= Community
 
-ifeq ($(WITH_GMS),true)
-LUNARIS_BUILD_VARIANT := GMS
-else
-LUNARIS_BUILD_VARIANT := VANILLA
-endif
-
-LUNARIS_DISPLAY_VERSION := Lunaris-CLO-$(AOSPA_MAJOR_VERSION)-v$(LUNARIS_VERSION)-$(BUILD_DATE)
+LUNARIS_DISPLAY_VERSION := Lunaris-CLO-$(AOSPA_MAJOR_VERSION)-v$(LUNARIS_VERSION)-$(LUNARIS_BUILD_VARIANT)-$(BUILD_DATE)
 
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.lunaris.build.version=$(LUNARIS_VERSION) \
