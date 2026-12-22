@@ -192,6 +192,9 @@ else
 $(call inherit-product-if-exists, vendor/prebuilts/prebuilts.mk)
 endif
 
+# Avium Pop-Up View APEX
+$(call inherit-product-if-exists, packages/modules/AviumPopUpView/popupview.mk)
+
 # BuildFingerprint spoof for RCS and Wallet on non-Pixel devices
 TARGET_ENABLE_FP_OVERRIDE ?= true
 ifeq ($(TARGET_ENABLE_FP_OVERRIDE),true)
