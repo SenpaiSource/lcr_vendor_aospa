@@ -14,6 +14,7 @@ $(call inherit-product, device/oneplus/avalon/device.mk)
 
 # Inherit from the AOSPA configuration.
 WITH_GMS ?= true
+LUNARIS_CLO_MAINTAINER := SATHIYA_SENPAI
 $(call inherit-product, vendor/aospa/target/product/aospa-target.mk)
 
 PRODUCT_BRAND := OnePlus
