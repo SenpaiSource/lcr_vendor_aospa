@@ -200,10 +200,6 @@ endif
 $(call inherit-product-if-exists, device/lineage/sepolicy/common/sepolicy.mk)
 $(call inherit-product, vendor/aospa/sepolicy/sepolicy.mk)
 
-# Lineage SDK
-ifneq ($(TARGET_DISABLE_LINEAGE_SDK), true)
-$(call inherit-product, vendor/aospa/config/lineage_sdk_common.mk)
-endif
 
 # Lunaris Common
 $(call inherit-product, vendor/aospa/config/lunaris.mk)

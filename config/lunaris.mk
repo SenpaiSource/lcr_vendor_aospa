@@ -98,7 +98,6 @@ PRODUCT_PACKAGES += \
     BatteryStatsViewer \
     BtHelper \
     GameSpace \
-    LineageParts \
     LMOFreeform \
     LMOFreeformSidebar \
     LunarisFiles \
