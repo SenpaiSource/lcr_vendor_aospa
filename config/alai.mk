@@ -101,6 +101,7 @@ PRODUCT_PACKAGES += \
     LineageParts \
     LMOFreeform \
     LMOFreeformSidebar \
+    AlaiFiles \
     LunarisLockStyles \
     AlaiMonet \
     OmniJaws \
