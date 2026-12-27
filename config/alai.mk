@@ -4,6 +4,7 @@ $(call inherit-product-if-exists, vendor/extras/config.mk)
 $(call inherit-product-if-exists, vendor/certification/config.mk)
 $(call inherit-product-if-exists, vendor/google/overlays/ThemeIcons/config.mk)
 
+WITH_BCR ?= false
 ifeq ($(WITH_BCR),true)
 $(call inherit-product-if-exists, vendor/bcr/bcr.mk)
 endif
