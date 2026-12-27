@@ -30,8 +30,8 @@ $(call inherit-product-if-exists, vendor/aospa-priv/target/product/aospa-priv-ta
 
 # APNs
 ifneq ($(TARGET_NO_TELEPHONY), true)
-PRODUCT_COPY_FILES += \
-    vendor/aospa/target/config/apns-conf.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/apns-conf.xml
+PRODUCT_PACKAGES += \
+    apns-conf.xml
 endif
 
 # Audio
