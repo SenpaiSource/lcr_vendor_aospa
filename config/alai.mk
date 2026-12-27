@@ -100,6 +100,7 @@ PRODUCT_PACKAGES += \
     GameSpace \
     LMOFreeform \
     LMOFreeformSidebar \
+    AlaiCLOSetupWizard \
     AlaiFiles \
     LunarisLockStyles \
     AlaiMonet \
