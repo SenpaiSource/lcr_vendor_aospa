@@ -173,6 +173,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.surface_flinger.uclamp.min=135
 endif
 
+# Alai Dialer (both Vanilla and GMS)
+PRODUCT_PACKAGES += \
+    Dialer
+
 # Google Wallpaper Overlays
 PRODUCT_PACKAGES += \
     WallpaperPicker2Overlay \
