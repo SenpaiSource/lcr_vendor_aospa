@@ -20,7 +20,8 @@ PRODUCT_PACKAGES += \
     FontOppoSansOverlay \
     FontUrbanistOverlay \
     ParanoidLauncherOverlay \
-    PixelThemesStub
+    PixelThemesStub \
+    SettingsIntelligenceOverlay
 
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += vendor/aospa/overlay/static
 PRODUCT_PACKAGE_OVERLAYS += vendor/aospa/overlay/static
