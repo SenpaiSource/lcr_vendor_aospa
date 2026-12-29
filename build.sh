@@ -150,9 +150,9 @@ if [ -z "$JOBS" ]; then
 fi
 
 # Grab the build version
-AOSPA_DISPLAY_VERSION="$(cat $DIR_ROOT/vendor/aospa/target/product/version.mk | grep 'AOSPA_MAJOR_VERSION := *' | sed 's/.*= //')"
+ALAI_DISPLAY_VERSION="$(cat $DIR_ROOT/vendor/aospa/target/product/version.mk | grep 'ALAI_MAJOR_VERSION := *' | sed 's/.*= //')"
 if [ $AOSPA_BUILDVERSION ]; then
-    AOSPA_DISPLAY_VERSION+="$AOSPA_BUILDVERSION"
+    ALAI_DISPLAY_VERSION+="$AOSPA_BUILDVERSION"
 fi
 
 # Prep for a clean build, if requested so
@@ -174,7 +174,7 @@ fi
 TIME_START=$(date +%s.%N)
 
 # Friendly logging to tell the user everything is working fine is always nice
-echo -e "${CLR_BLD_GRN}Building Alai CLO $AOSPA_DISPLAY_VERSION for $DEVICE${CLR_RST}"
+echo -e "${CLR_BLD_GRN}Building Alai CLO $ALAI_DISPLAY_VERSION for $DEVICE${CLR_RST}"
 echo -e "${CLR_GRN}Start time: $(date)${CLR_RST}"
 echo -e ""
 
@@ -189,7 +189,7 @@ else
     PRODUCT_PREFIX="aospa"
 fi
 lunch "${PRODUCT_PREFIX}_$DEVICE-$BUILD_TYPE"
-AOSPA_VERSION="$(get_build_var AOSPA_VERSION)"
+ALAI_VERSION="$(get_build_var ALAI_VERSION)"
 TARGET_KERNEL_OUT="$DIR_ROOT/$(get_build_var KERNEL_PREBUILT_DIR)"
 TARGET_KERNEL_VERSION="$(get_build_var TARGET_KERNEL_VERSION)"
 checkExit
@@ -253,15 +253,15 @@ elif [ "${KEY_MAPPINGS}" ]; then
         -e OplusAiConfigOverlayCommon.apk= \
         -e OplusCameraBigBallConfigOverlay.apk= \
         "$OUT"/obj/PACKAGING/target_files_intermediates/${PRODUCT_PREFIX}_$DEVICE-target_files.zip \
-        "$OUT"/$AOSPA_VERSION-signed-target_files.zip
+        "$OUT"/$ALAI_VERSION-signed-target_files.zip
 
     checkExit
 
     echo -e "${CLR_BLD_BLU}Generating signed install package${CLR_RST}"
     ota_from_target_files -k $KEY_MAPPINGS/releasekey \
         --block ${INCREMENTAL} \
-        "$OUT"/$AOSPA_VERSION-signed-target_files.zip \
-        "$OUT"/$AOSPA_VERSION.zip
+        "$OUT"/$ALAI_VERSION-signed-target_files.zip \
+        "$OUT"/$ALAI_VERSION.zip
 
     checkExit
 
@@ -273,16 +273,16 @@ elif [ "${KEY_MAPPINGS}" ]; then
         fi
         ota_from_target_files -k $KEY_MAPPINGS/releasekey \
             --block --incremental_from $DELTA_TARGET_FILES \
-            "$OUT"/$AOSPA_VERSION-signed-target_files.zip \
-            "$OUT"/$AOSPA_VERSION-delta.zip
+            "$OUT"/$ALAI_VERSION-signed-target_files.zip \
+            "$OUT"/$ALAI_VERSION-delta.zip
         checkExit
     fi
 
     if [ "$FLAG_IMG_ZIP" = 'y' ]; then
         echo -e "${CLR_BLD_BLU}Generating signed fastboot package${CLR_RST}"
         img_from_target_files \
-            "$OUT"/$AOSPA_VERSION-signed-target_files.zip \
-            "$OUT"/$AOSPA_VERSION-image.zip
+            "$OUT"/$ALAI_VERSION-signed-target_files.zip \
+            "$OUT"/$ALAI_VERSION-image.zip
         checkExit
     fi
 # Build rom package
@@ -294,14 +294,14 @@ elif [ "$FLAG_IMG_ZIP" = 'y' ]; then
     echo -e "${CLR_BLD_BLU}Generating install package${CLR_RST}"
     ota_from_target_files \
         "$OUT"/obj/PACKAGING/target_files_intermediates/${PRODUCT_PREFIX}_$DEVICE-target_files.zip \
-        "$OUT"/$AOSPA_VERSION.zip
+        "$OUT"/$ALAI_VERSION.zip
 
     checkExit
 
     echo -e "${CLR_BLD_BLU}Generating fastboot package${CLR_RST}"
     img_from_target_files \
         "$OUT"/obj/PACKAGING/target_files_intermediates/${PRODUCT_PREFIX}_$DEVICE-target_files.zip \
-        "$OUT"/$AOSPA_VERSION-image.zip
+        "$OUT"/$ALAI_VERSION-image.zip
 
     checkExit
 
@@ -310,8 +310,8 @@ else
 
     checkExit
 
-    cp -f $OUT/${PRODUCT_PREFIX}_$DEVICE-ota.zip $OUT/$AOSPA_VERSION.zip
-    echo "Package Complete: $OUT/$AOSPA_VERSION.zip"
+    cp -f $OUT/${PRODUCT_PREFIX}_$DEVICE-ota.zip $OUT/$ALAI_VERSION.zip
+    echo "Package Complete: $OUT/$ALAI_VERSION.zip"
 fi
 echo -e ""
 
