@@ -94,6 +94,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Alai packages
 PRODUCT_PACKAGES += \
     AxQuickLook \
+    AlaiParallelSpace \
     AxSandbox \
     AxThemeStore \
     BatteryStatsViewer \
