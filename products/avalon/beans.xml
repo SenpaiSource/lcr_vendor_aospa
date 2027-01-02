@@ -7,7 +7,7 @@
   <!-- Device / Vendor -->
   <project path="device/oneplus/avalon" name="SenpaiSource/android_device_oneplus_avalon" remote="github" revision="lunaris-clo-17" />
   <project path="device/oneplus/sm8650-common" name="SenpaiSource/android_device_oneplus_sm8650-common" remote="github" revision="lunaris-clo-17" />
-  <project path="device/qcom/pineapple-kernel" name="SenpaiSource/android_device_qcom_pineapple-kernel" remote="github" revision="lunaris-clo-17" />
+  <project path="device/qcom/pineapple-kernel" name="SenpaiSource/android_device_qcom_pineapple-kernel" remote="github" revision="avalon-16" />
 
   <remove-project name="android_device_qcom_sepolicy_vndr" />
   <project path="device/qcom/sepolicy_vndr" name="SenpaiSource/android_device_qcom_sepolicy_vndr" remote="github" revision="lunaris-clo-17" />
