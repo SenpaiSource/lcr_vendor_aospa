@@ -174,9 +174,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.surface_flinger.uclamp.min=135
 endif
 
-# Alai Dialer (both Vanilla and GMS)
+# Alai Dialer and Calculator (both Vanilla and GMS)
 PRODUCT_PACKAGES += \
-    Dialer
+    Dialer \
+    ExactCalculator
 
 # Google Wallpaper Overlays
 PRODUCT_PACKAGES += \
@@ -196,7 +197,11 @@ PRODUCT_COPY_FILES += \
     vendor/aospa/config/permissions/com.google.android.apps.dialer.call_recording_audio.features.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.google.android.apps.dialer.call_recording_audio.features.xml
 endif
 else
-$(call inherit-product-if-exists, vendor/prebuilts/prebuilts.mk)
+# Prebuilts (excluding Vanilla calculator in favor of ExactCalculator)
+PRODUCT_PACKAGES += \
+    Chocola \
+    ReFra \
+    Via
 endif
 
 # Avium Pop-Up View APEX
